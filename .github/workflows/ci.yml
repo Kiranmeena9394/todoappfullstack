@@ -1,0 +1,37 @@
+
+name: CI
+
+on:
+  push:
+    branches: [check, main]
+
+  pull_request:
+    branches: [check, main]
+
+  workflow_dispatch:
+
+jobs:
+  backend-tests:
+    name: Backend CI
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run automated tests
+        run: npm test
